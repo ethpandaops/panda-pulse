@@ -46,6 +46,8 @@ var (
 		"erigon":         {"erigon"},
 		clientEthereumJS: {clientEthereumJS},
 		"ethrex":         {"ethrex"},
+		"ethlambda":      {"ethlambda"},
+		"silver":         {"silver"},
 	}
 	// AdminRoles maps admin roles to their respective Discord roles.
 	// Multiple role names are supported to allow the bot to operate across different servers.
