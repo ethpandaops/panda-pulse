@@ -203,6 +203,10 @@ func (wf *WorkflowFetcher) GetToolWorkflows() (map[string]WorkflowInfo, error) {
 		knownWorkflows[workflowName] = true
 	}
 
+	for _, client := range extraCLClients {
+		knownWorkflows[client] = true
+	}
+
 	// Filter out known client workflows
 	toolWorkflows := make(map[string]WorkflowInfo)
 
