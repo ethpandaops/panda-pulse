@@ -44,6 +44,11 @@ func TestAsRoleConfig(t *testing.T) {
 		assert.Contains(t, rc.ClientRoles["ethrex"], "ethrex")
 	})
 
+	t.Run("ethlambda and silver clients are present", func(t *testing.T) {
+		assert.Contains(t, rc.ClientRoles["ethlambda"], "ethlambda")
+		assert.Contains(t, rc.ClientRoles["silver"], "silver")
+	})
+
 	t.Run("nimbusel maps to both nimbus and nimbusel roles", func(t *testing.T) {
 		assert.Contains(t, rc.ClientRoles["nimbusel"], "nimbus")
 		assert.Contains(t, rc.ClientRoles["nimbusel"], "nimbusel")
