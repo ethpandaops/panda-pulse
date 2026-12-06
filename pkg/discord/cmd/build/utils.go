@@ -1,11 +1,15 @@
 package build
 
 import (
+	"sort"
 	"strings"
 
 	"github.com/bwmarrin/discordgo"
 	"github.com/ethpandaops/panda-pulse/pkg/discord/cmd/common"
 )
+
+// extraCLClients are consensus clients with a build workflow that Cartographoor does not list.
+var extraCLClients = []string{"ethlambda", "silver"}
 
 // getAdditionalWorkflows returns workflow information, dynamically fetched from GitHub.
 func (c *BuildCommand) getAdditionalWorkflows() map[string]WorkflowInfo {
@@ -43,6 +47,14 @@ func (c *BuildCommand) getClientWorkflows(clientType string) map[string]Workflow
 
 	// Filter workflows to only include clients that exist in both Cartographoor and GitHub workflows.
 	clientWorkflows := make(map[string]WorkflowInfo)
+
+	if clientType == "consensus" {
+		for _, client := range extraCLClients {
+			if workflow, exists := allWorkflows[client]; exists {
+				clientWorkflows[client] = workflow
+			}
+		}
+	}
 
 	for _, client := range clients {
 		// Map client name to workflow name for special cases
@@ -154,7 +166,15 @@ func (c *BuildCommand) handleToolAutocomplete(s *discordgo.Session, i *discordgo
 	workflows := c.getAdditionalWorkflows()
 	choices := make([]*discordgo.ApplicationCommandOptionChoice, 0, 25)
 
-	for key, workflow := range workflows {
+	keys := make([]string, 0, len(workflows))
+	for key := range workflows {
+		keys = append(keys, key)
+	}
+
+	sort.Strings(keys)
+
+	for _, key := range keys {
+		workflow := workflows[key]
 		name := truncateChoiceName(workflow.Name)
 
 		if inputValue == "" || strings.Contains(strings.ToLower(key), inputValue) || strings.Contains(strings.ToLower(name), inputValue) {
